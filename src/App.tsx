@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Layers, MessageSquareCode, GraduationCap, Menu, X, LogOut, ShieldCheck, BarChart3 } from 'lucide-react';
+import { Sparkles, Layers, MessageSquareCode, GraduationCap, Menu, X, LogOut, ShieldCheck, BarChart3, BrainCircuit } from 'lucide-react';
 import { signOut } from 'firebase/auth';
 import { Question, MockTest, ExamLanguage, ExamDifficulty } from './types';
 import type { UsageStats } from './types';
@@ -20,6 +20,7 @@ import JoinQuizView from './components/JoinQuizView';
 import SharedQuizView from './components/SharedQuizView';
 import QuizLeaderboardView from './components/QuizLeaderboardView';
 import QuizReviewView from './components/QuizReviewView';
+import KnowledgeMapView from './components/KnowledgeMapView';
 import { createQuiz, publishQuiz } from './services/api';
 
 export default function App() {
@@ -407,6 +408,16 @@ export default function App() {
                 Progress &amp; Insights
               </button>
               <button
+                onClick={() => setCurrentView('knowledge_map')}
+                className={`px-4 py-2 rounded-xl transition-all inline-flex items-center gap-1.5 text-xs font-semibold ${
+                  currentView === 'knowledge_map' ? 'bg-cyan-50 text-cyan-700 font-bold border border-cyan-100' : 'text-slate-650 hover:bg-slate-50 hover:text-slate-900'
+                }`}
+                id="nav-link-knowledge-map"
+              >
+                <BrainCircuit className="h-3.5 w-3.5 text-cyan-600" />
+                Knowledge Map
+              </button>
+              <button
                 onClick={() => setCurrentView('join_quiz')}
                 className={`px-4 py-2 rounded-xl transition-all inline-flex items-center gap-1.5 text-xs font-semibold ${
                   currentView === 'join_quiz' ? 'bg-indigo-50 text-indigo-700 font-bold border border-indigo-100' : 'text-slate-650 hover:bg-slate-50 hover:text-slate-900'
@@ -501,6 +512,17 @@ export default function App() {
               </button>
               <button
                 onClick={() => {
+                  setCurrentView('knowledge_map');
+                  setMobileMenuOpen(false);
+                }}
+                className={`px-4 py-2.5 text-left text-xs font-bold rounded-xl ${
+                  currentView === 'knowledge_map' ? 'bg-cyan-50 text-cyan-700 font-bold border border-cyan-100' : 'text-slate-500 hover:bg-slate-50'
+                }`}
+              >
+                Knowledge Map
+              </button>
+              <button
+                onClick={() => {
                   setCurrentView('join_quiz');
                   setMobileMenuOpen(false);
                 }}
@@ -581,6 +603,15 @@ export default function App() {
                   tests={tests}
                   onAssembleTest={handleAssembleCustomTest}
                   onCreateSharedQuiz={handleCreateSharedQuiz}
+                />
+              );
+            case 'knowledge_map':
+              return (
+                <KnowledgeMapView
+                  questions={questions}
+                  tests={tests}
+                  onNavigate={setCurrentView}
+                  onAskDoubt={handleInitiateDoubt}
                 />
               );
             case 'join_quiz':

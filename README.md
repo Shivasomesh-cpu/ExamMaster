@@ -70,3 +70,11 @@ Ubuntu: `sudo apt-get install tesseract-ocr tesseract-ocr-tam`
 macOS:  `brew install tesseract tesseract-lang`
 
 Without Tesseract, Gemini handles images directly — still works!
+
+---
+
+## Developer code intelligence (optional)
+
+This repository includes a project-scoped MCP configuration for the local [codebase-memory-mcp](https://github.com/DeusData/codebase-memory-mcp) server. It helps coding agents understand the React frontend and Express backend through a persistent knowledge graph, call tracing, architecture summaries, and impact analysis. It is a developer tool only; it is not part of the ExamMaster runtime.
+
+See [docs/codebase-memory.md](docs/codebase-memory.md) for setup and examples, and [docs/implementation-plan.md](docs/implementation-plan.md) for the rollout plan.
